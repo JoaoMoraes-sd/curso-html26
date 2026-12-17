@@ -1,0 +1,137 @@
+html {
+    scroll-behavior: smooth;
+}
+ *{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+ }
+
+ @import url("https://googleaois.com");/*Importa tipos de letras do google*/
+
+ body {
+    font-family: 'Roboto', sans-serif;
+    background-color:#8c8c99
+    color; black;
+ }
+
+ /*Vamos para as configuraçoes especificas de cada item em nosso html*/
+ .topo {
+    background-color: #a6aeb8;
+    color: #f3adad;
+    padding: 16px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-self: center;
+    position: sticky; /*Da poder de "adesivo" para a barra grudar na tela ao rolar*/
+    top: 0; /*Gruda bem no topo da tela(distancia zero)*/
+ }
+
+ .menu a {
+    color: #ffffff;
+    text-decoration: none; /*Apaga o sublinhado do texto */
+    margin-left: 20px;
+    font-weight: bold; /*Deixa as letras em negrito*/
+ }
+/* houver cria um efeito de sua escolha no elemento em que o mouse passar */
+ .menu a:hover{
+      color: #00d4ff;
+ }
+
+ /*vamos modificar a caixa principal e suas sessoes*/
+
+ .container {
+   max-width: 1000px; /*Largura maxima no estilo do nosso projeto*/
+   margin: 0 auto; /*centraliza a caixa bem no meio da tela*/
+   padding: 20px; /*em nosso projeto e um respiro por dentro da borda*/ 
+ }
+
+ .secao-loja {
+      margin-bottom: 50px; /*deixa um espaço abaixo de cada seção*/
+      scroll-margin-top: 80px; /*faz o pulo do link parar antes do nosso header*/
+ }
+
+ .secao-loja h2 {
+      margin-bottom: 20px; /*afasta o titulo dos itens da nossa seção*/
+      border-left: 5px solid #000000; /*desenha um risco grosso a esquerda do titulo*/
+      padding-left: 10px; /*afasta as letras do titulo desse risco */ 
+}
+
+/*vamos estilizar em grade a nossa div colocando 3x2 (coluna x linha)*/
+
+.grade-produto {
+   display: grid;
+   grid-template-columns: 1fr 1fr 1fr;/*divide em 3 colunas iguais*/
+   gap: 20px; /*cria um espaço entre cada coluna e linha*/
+}
+
+/*vamos estilizar agora os produtos colocando eles em cards dentro da nossa plataforma*/
+.card {
+   background-color: rgba(162, 162, 150, 0.575);
+   padding: 15px; /*espaço interno entre a borda e o conteudo*/
+   border-radius: 8px; /*arredonda as quinas*/
+   text-align: center; /*centraliza textos*/
+   box-shadow: 0 2px 6px rgb(0, 0, 0, 0.1); /*desenha um sombreado suave atras do card*/
+}
+
+.card img {
+   width: 100%; /*faz a foto ocupar toda a largura do cartao*/
+   height: 200px; /*trava a altura da foto em 200px*/
+   object-fit: cover; /*recorta as sobras para a foto nao ficar esticada*/
+   border-radius: 6px; /*arredonda as quinas*/
+   margin-bottom: 10px; /*da um folego na parte de baixo da foto*/
+}
+
+.card h3 {
+   font-size: 1.1rem; /*deixa a letra um pouco maior que o tamanho padrao correspondente que no caso e o h3*/
+   margin-bottom: 6px; /* alivio na parte de baixo do texto */
+}
+
+.preco {
+   font-size: 1.2rem;
+   font-weight: bold;
+   color: #5a08ac;
+   margin-bottom: 12px;
+}
+
+.btn-comprar {
+   display: inline-block; /*faz o link ganhar altura e largura como una caixa*/
+   background-color: #a89f9f;
+   color: #5a08ac;
+   text-decoration: none; /*tira o sublinhado do link*/
+   padding:10px 20px;
+   border-radius: 5px;
+   font-size: 0.9rem; /*90% do tamanho padrao da letra*/
+}
+.btn-comprar:hover {
+   background-color: #00d4ff;
+   cursor: pointer; /*muda o ponteiro do mouse para a maozinha ao passar em cima*/
+   /*wait, progress, help, none, not-allowed, text, vertical-text, crosshair, cell, etc...*/
+}
+
+ @media (max-width: 768px) {
+   /*Vamos mudar a grade para duas colunas*/
+   .grade-produto {
+      grid-template-columns: 1fr 1fr ;
+   }
+ }
+ @media (max-width: 480px) {
+    .topo{
+      /*pega nosso header e coloca em coluna*/
+      flex-direction: column;
+      gap: 10px;
+    }
+    /*centraliza os links <a> do menu smartphone*/
+    .menu a {
+      margin: 0 8px; /*tira a margen só da esquerda e coloca 8px dos dois lados*/
+      ;
+    }
+    /*mudamos a grade dos produtos para apenas 1 coluna no celular*/
+    .grade-produto {
+      grid-template-columns: 1fr;
+    }
+
+ }
+ @media (max-width: 50px)  {
+
+ }
